@@ -1,0 +1,544 @@
+/* STUDIO HOME GLOBAL */
+.studio-home {
+    background-color: #09090b; /* Çok koyu grafit/zinc rengi */
+    color: #fafafa;
+    min-height: 100vh;
+    font-family: 'Inter', -apple-system, sans-serif;
+    padding-bottom: 50px;
+}
+
+/* NAVİGASYON */
+.studio-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(9, 9, 11, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #18181b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.studio-logo { font-weight: 800; letter-spacing: -0.5px; }
+.last-sync { font-size: 0.75rem; color: #71717a; text-transform: uppercase; }
+
+/* CONTAINER */
+.studio-container {
+    max-width: 800px; /* Telefon ve PC'de odaklı durması için ideal genişlik */
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* HERO */
+.studio-hero {
+    text-align: center;
+    padding: 60px 0;
+}
+
+.studio-title {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 20px;
+    background: linear-gradient(to bottom, #fff, #71717a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.studio-desc {
+    color: #a1a1aa;
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* SECTION LABELS */
+.section-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #3b82f6; /* Vurgu rengi */
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.studio-section {
+    margin-top: 80px;
+}
+
+/* STUDIO PAPER (TABLO VE KARTLAR İÇİN) */
+.studio-paper {
+    background: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 12px;
+    padding: 10px;
+    overflow: hidden;
+}
+
+/* WHATSAPP STUDIO STEALTH MODE */
+.wa-studio-wrapper {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 9999;
+}
+
+.wa-studio-btn {
+    background: rgba(39, 39, 42, 0.6) !important; /* Yarı şeffaf koyu zemin */
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(34, 197, 94, 0.3); /* Çok ince yeşil parıltılı çerçeve */
+    padding: 12px 24px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff !important;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.wa-studio-btn:hover {
+    transform: translateY(-5px) scale(1.02);
+    background: rgba(39, 39, 42, 0.8) !important;
+    border-color: #22c55e;
+    box-shadow: 0 25px 50px rgba(34, 197, 94, 0.15);
+}
+
+/* Çevrimiçi Işığı Animasyonu */
+.wa-status-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #22c55e;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 0 0 10px #22c55e;
+}
+
+.wa-status-dot::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: #22c55e;
+    border-radius: 50%;
+    animation: wa-pulse 2s infinite;
+}
+
+@keyframes wa-pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(2.5); opacity: 0; }
+}
+
+.wa-studio-icon {
+    font-size: 1.2rem;
+}
+
+.wa-studio-text {
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+}
+
+/* Mobilde Butonu Biraz Küçültelim */
+@media (max-width: 600px) {
+    .wa-studio-wrapper {
+        bottom: 20px;
+        right: 20px;
+    }
+    .wa-studio-text {
+        display: none; /* Mobilde sadece ikon ve yeşil ışık kalsın, daha minimalist */
+    }
+    .wa-studio-btn {
+        padding: 15px;
+        border-radius: 50%;
+    }
+}
+
+/* ANIMASYONLAR */
+.fade-in {
+    animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBİL ÖZEL */
+@media (max-width: 600px) {
+    .studio-container { padding: 20px 15px; }
+    .studio-nav { padding: 15px 20px; }
+}
+/* İKON KARTLARI DÜZENLEME */
+.studio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.studio-icon-card {
+    background: #18181b;
+    border: 1px solid #27272a;
+    border-radius: 20px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.studio-icon-card:hover {
+    border-color: #3b82f6;
+    background: #1c1c21;
+}
+
+.icon-large {
+    font-size: 3.5rem; /* İkonları burada devleştirdik */
+    display: block;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.2));
+}
+
+.label-main {
+    display: block;
+    font-weight: 800;
+    font-size: 1rem;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.label-sub {
+    font-size: 0.75rem;
+    color: #71717a;
+    font-weight: 500;
+}
+/* STUDIO CALCULATOR - INDUSTRIAL STYLE */
+.calc-box {
+    margin-top: 40px;
+}
+
+.studio-input-group {
+    display: flex;
+    background: #09090b;
+    border: 1px solid #27272a;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 15px;
+    transition: border-color 0.3s ease;
+}
+
+.studio-input-group:focus-within {
+    border-color: #3b82f6; /* Odaklanınca mavi parlar */
+}
+
+.studio-input-group input {
+    flex: 1;
+    background: transparent !important;
+    border: none !important;
+    color: #fff !important;
+    padding: 16px;
+    font-size: 1rem;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+}
+
+.studio-input-group button {
+    background: #fafafa !important;
+    color: #000 !important;
+    border: none;
+    padding: 0 30px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.studio-input-group button:hover {
+    background: #e4e4e7 !important;
+}
+
+/* SONUÇ ALANI - VERİ ÇIKTISI GÖRÜNÜMÜ */
+.studio-result-box {
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(59, 130, 246, 0.05);
+    border-left: 3px solid #3b82f6;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.res-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #71717a;
+}
+
+.res-item strong {
+    color: #fff;
+    font-family: 'JetBrains Mono', monospace; /* Fiyatlar için teknik font */
+}
+
+.res-item.accent strong {
+    color: #3b82f6;
+    font-size: 1.2rem;
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+}
+
+/* MUAFİYET ALERTI */
+.studio-info-alert {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(16, 185, 129, 0.05);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.studio-info-alert p {
+    font-size: 0.85rem;
+    color: #10b981;
+    margin: 0;
+}
+
+.studio-link-btn {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #fff !important;
+    background: #10b981;
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+/* STUDIO PRICE TABLE - INDUSTRIAL DESIGN */
+.studio-table-container {
+    width: 100%;
+    margin-top: 10px;
+    overflow-x: auto; /* Mobilde taşmayı önler */
+}
+
+.studio-price-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px; /* Satırlar arası boşluk */
+    text-align: left;
+}
+
+/* Tablo Başlıkları */
+.studio-price-table th {
+    padding: 15px 20px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #71717a; /* Slate-500 */
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Satır Tasarımı */
+.studio-row {
+    background: rgba(24, 24, 27, 0.8); /* Slate-900 */
+    transition: background 0.3s ease;
+}
+
+.studio-row:hover {
+    background: rgba(39, 39, 42, 0.9); /* Slate-800 */
+}
+
+/* Hücre Tasarımı */
+.studio-price-table td {
+    padding: 18px 20px;
+    font-size: 0.95rem;
+    border-top: 1px solid #27272a;
+    border-bottom: 1px solid #27272a;
+}
+
+/* Köşe Yuvarlama (Sadece satır başı ve sonu) */
+.studio-price-table td:first-child {
+    border-left: 1px solid #27272a;
+    border-radius: 12px 0 0 12px;
+}
+
+.studio-price-table td:last-child {
+    border-right: 1px solid #27272a;
+    border-radius: 0 12px 12px 0;
+}
+
+/* İçerik Özelleştirme */
+.age-label {
+    font-weight: 700;
+    color: #fff;
+}
+
+.price-val {
+    color: #e4e4e7;
+    font-family: 'JetBrains Mono', monospace; /* Teknik bir font */
+}
+
+/* Vurgulu Sütun (2 Yıllıklar) */
+.accent-val {
+    color: #3b82f6 !important; /* Saf Mavi */
+    font-weight: 800;
+    text-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+}
+
+/* Mobilde Daha Sıkışık Görünüm */
+@media (max-width: 600px) {
+    .studio-price-table td {
+        padding: 12px 10px;
+        font-size: 0.85rem;
+    }
+}
+/* STUDIO CHECKLIST - INDUSTRIAL DESIGN */
+.checklist-container {
+    padding: 20px !important;
+}
+
+.studio-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px 10px;
+    border-bottom: 1px solid #18181b; /* Satırlar arası ince çizgi */
+    transition: background 0.2s ease;
+}
+
+.checklist-item:last-child {
+    border-bottom: none;
+}
+
+.checklist-item:hover {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+/* Özel Checkbox Göstergesi */
+.check-indicator {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #27272a;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+}
+
+.check-dot {
+    width: 8px;
+    height: 8px;
+    background: #3b82f6; /* Vurgu mavisi */
+    border-radius: 2px;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Hover durumunda dot parlasın */
+.checklist-item:hover .check-dot {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.check-text {
+    font-size: 0.95rem;
+    color: #d4d4d8;
+    line-height: 1.5;
+    font-weight: 500;
+}
+/* STUDIO FOOTER - INDUSTRIAL FINISH */
+.studio-footer {
+    margin-top: 100px;
+    padding: 40px 20px 20px 20px;
+    border-top: 1px solid #18181b;
+    text-align: center;
+}
+
+.footer-top {
+    margin-bottom: 30px;
+}
+
+.footer-top p {
+    color: #71717a;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.footer-contact-link {
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    font-weight: 900;
+    color: #fff !important;
+    display: block;
+    margin-top: 10px;
+    transition: color 0.3s ease;
+}
+
+.footer-contact-link:hover {
+    color: #3b82f6 !important;
+}
+
+/* Footer Alt Bilgi Alanı */
+.footer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    border-top: 1px solid #18181b;
+    padding-top: 15px;
+    color: #3f3f46; /* Slate-600 */
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+@media (min-width: 600px) {
+    .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+/* Portfolyo Linki (Mavi Çizgisiz & Şık) */
+.portfolio-link {
+    color: #a1a1aa !important; /* Slate-400 */
+    font-weight: 700;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.portfolio-link:hover {
+    color: #fff !important;
+}
+
+/* İsim altına çok ince bir çizgi (Opsiyonel Modern Dokunuş) */
+.portfolio-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 1px;
+    bottom: -2px;
+    left: 0;
+    background-color: #3b82f6;
+    transition: width 0.3s ease;
+}
+
+.portfolio-link:hover::after {
+    width: 100%;
+}
