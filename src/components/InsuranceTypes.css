@@ -1,0 +1,122 @@
+/* --- TERMİNAL DEĞİŞKENLERİ --- */
+:root {
+  --neon-cyan: #00f2ff;
+  --neon-green: #39ff14;
+  --neon-red: #ff073a;
+  --card-bg: #0d0d0f;
+  --text-main: #e2e2e7;
+  --text-dim: #52525b;
+}
+
+/* --- ANA KAPSAYICI (GRID SİSTEMİ - YAN YANA) --- */
+.studio-grid-stack {
+  display: grid;
+  /* Otomatik sığdır: Ekran genişliğine göre yan yana koyabildiği kadar koyar.
+     Her kart en az 280px genişliğinde olur, yer varsa genişler (1fr).
+  */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px; /* Kartlar arası boşluk */
+  margin-bottom: 60px;
+}
+
+/* --- KART TASARIMI --- */
+.studio-icon-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 25px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center; /* Dikeyde ortala */
+  justify-content: flex-start; /* Sola yasla */
+  gap: 20px; /* İkon ve metin arası boşluk */
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 100%; /* Eşit yükseklik için */
+}
+
+.studio-icon-card:hover {
+  transform: translateY(-5px); /* Hafif yukarı kalkma efekti */
+  border-color: var(--neon-cyan);
+  background: rgba(0, 242, 255, 0.02);
+  box-shadow: 0 10px 20px -10px rgba(0, 242, 255, 0.2);
+}
+
+/* --- İKON VE BADGE KISMI --- */
+.icon-section {
+  display: flex;
+  flex-direction: column; /* İkon üstte, badge altta olsun */
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0; /* Küçülmesini engelle */
+}
+
+.icon-large {
+  font-size: 2.5rem;
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.1));
+}
+
+.card-badge {
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 50px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-transform: uppercase;
+}
+
+.badge-zorunlu { color: var(--neon-red); border-color: var(--neon-red); box-shadow: 0 0 5px rgba(255, 7, 58, 0.2); }
+.badge-avantajli { color: var(--neon-green); border-color: var(--neon-green); box-shadow: 0 0 5px rgba(57, 255, 20, 0.2); }
+.badge-güvenli { color: var(--neon-cyan); border-color: var(--neon-cyan); box-shadow: 0 0 5px rgba(0, 242, 255, 0.2); }
+
+/* --- METİN İÇERİĞİ --- */
+.card-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left; /* Metinleri sola yasla */
+  flex: 1; /* Kalan alanı kapla */
+}
+
+.label-main {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 5px;
+}
+
+.label-sub {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.4;
+}
+
+/* --- DEKORATİF NEON ÇİZGİ --- */
+.card-footer-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--neon-cyan);
+  transform: scaleX(0); /* Başlangıçta gizli */
+  transform-origin: left;
+  transition: transform 0.4s ease;
+  box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+.studio-icon-card:hover .card-footer-line {
+  transform: scaleX(1); /* Hover'da açıl */
+}
+
+/* --- MOBİL UYUM (Opsiyonel - Grid zaten hallediyor ama ekstra kontrol) --- */
+@media (max-width: 600px) {
+  .studio-grid-stack {
+    grid-template-columns: 1fr; /* Telefondan tek sütun */
+  }
+  
+  .studio-icon-card {
+    padding: 20px;
+  }
+}

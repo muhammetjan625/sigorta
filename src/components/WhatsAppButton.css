@@ -1,0 +1,84 @@
+/* --- WA STUDIO WRAPPER --- */
+.wa-studio-wrapper {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999; /* Sayfanın en üstünde kalması için */
+  pointer-events: auto;
+}
+
+/* --- STEALTH BTN DESIGN --- */
+.wa-studio-btn {
+  display: flex;
+  align-items: center;
+  background: rgba(13, 13, 15, 0.8); /* Arka planla uyumlu yarı şeffaf */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 242, 255, 0.2); /* Neon Cyan detay */
+  padding: 10px 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+}
+
+.wa-studio-btn:hover {
+  transform: translateY(-5px);
+  border-color: #39ff14; /* Hover'da Neon Yeşil */
+  box-shadow: 0 10px 30px rgba(57, 255, 20, 0.15);
+}
+
+/* --- ÇEVRİMİÇİ DURUM IŞIĞI (FBI MODU) --- */
+.wa-status-dot {
+  width: 8px;
+  height: 8px;
+  background: #39ff14;
+  border-radius: 50%;
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  box-shadow: 0 0 10px #39ff14;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; }
+  50% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+
+/* --- İÇERİK YAPISI --- */
+.wa-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wa-studio-icon {
+  font-size: 1.2rem;
+  filter: drop-shadow(0 0 5px rgba(0, 242, 255, 0.5));
+}
+
+.wa-studio-text {
+  color: #fff;
+  font-family: 'JetBrains Mono', monospace; /* Teknik font */
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* --- MOBİL UYUM --- */
+@media (max-width: 768px) {
+  .wa-studio-wrapper {
+    bottom: 20px;
+    right: 20px;
+  }
+  .wa-studio-text {
+    display: none; /* Mobilde dikey alanı daraltmamak için sadece ikon kalsın */
+  }
+  .wa-studio-btn {
+    padding: 15px;
+    border-radius: 50%; /* Mobilde tam yuvarlak buton */
+  }
+}
